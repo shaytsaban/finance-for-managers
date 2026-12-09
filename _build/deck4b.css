@@ -1,0 +1,12 @@
+/* lesson 4, parts 3 to 5 and 13 (l4_b.py, l4_f.py) */
+.learn4.n6{grid-template-columns:repeat(2,minmax(0,1fr))}.learn4.n6 .lcard{font-size:21px;line-height:1.45;padding:10px 16px}
+.tecap{margin-bottom:2px}
+.ws.pt4 td{padding:2px 8px}
+.why4{display:flex;flex-direction:column;gap:6px;padding:10px 16px}
+.why4 .ct{font-size:20px;color:#c4421f}
+.why4 .fxs{padding:6px 12px;margin:0}
+.why4 .schw{align-self:center}
+#a-sub0 .te .eqg{font-size:20px;line-height:1.15}
+.why4 .fxs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;justify-content:flex-start}
+.why4 .fxs .ct{flex-basis:100%}
+.why4 .fxs .eq{margin:0}

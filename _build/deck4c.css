@@ -1,0 +1,58 @@
+/* lesson 4, parts 6 to 11 and 14 (l4_c.py, l4_d.py, l4_g.py) */
+.tiles.c8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.cstory{padding:8px 16px;font-size:20px;line-height:1.45;margin-bottom:10px;border-right:5px solid #ff6a4d}
+.cdef3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.cdef3 .def{padding:12px 16px}
+.cdef3 .def p{font-size:21.5px;line-height:1.45}
+.cdef3 .def .demo{font-size:20.5px;line-height:1.55}
+.cdef3 .dn{font-size:25px}
+.cchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.cchips span{background:#fff3d6;border:1.5px solid #e8c27a;color:#8a5a00;border-radius:999px;padding:2px 12px;font-size:18px;font-weight:700}
+.cflow{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px}
+.cfb{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #1b2d55;border-radius:14px;padding:8px 16px;font-size:22px;font-weight:700;box-shadow:0 4px 12px rgba(22,33,58,.06)}
+.cfn{width:28px;height:28px;border-radius:50%;background:#ff6a4d;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800}
+.cfa{font-size:30px;font-weight:800;color:#5d6a86}
+.crel td.cyes{color:#14612f;font-weight:800;white-space:nowrap}
+.crel td.cno{color:#a1300f;font-weight:800;white-space:nowrap}
+.crel td{font-size:19px}
+.ws.cmp td{padding:1px 8px}
+.ws.ctpl td{padding:3px 10px;font-size:19px}
+.ws.ctpl td.wshw{font-size:17px}
+.ctop{border-top:5px solid #6d4df2;margin-bottom:12px}
+.cbot{border-top:5px solid #0f9d90;margin-bottom:6px}
+.ctop .wt,.cbot .wt{font-size:20px}
+.ctool .te .eqg{font-size:20.5px}
+.ceq2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.ceqc{display:block;font-size:18.5px;color:var(--ink2);margin:2px 0 2px}
+.cdef3 .def{display:flex;flex-direction:column}
+.cdef3 .def .demo{flex:1}
+.cver{margin-top:8px;font-size:19px;font-weight:800;border-radius:10px;padding:4px 12px;text-align:center}
+.cver.y{background:#dff5e7;color:#14612f}.cver.no{background:#ffe3dc;color:#a1300f}
+.cbr .card{min-height:250px}
+.cbr .wt{font-size:21px;line-height:1.5}
+.cmore{margin-top:8px!important;color:#5d6a86}
+.ctool.cwide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ctool.cwide .te{grid-column:1/-1;min-height:0}
+.ctool.cwide .tc{grid-column:1/-1}
+.ctool.cwide .tq{min-height:0}
+.csh{padding:10px 14px}
+.csh .eqg{font-size:19.5px}
+.ws tr.net td.wshw{font-size:16.5px}
+.ws.cmp td{padding:0 6px;font-size:18px;line-height:1.3}
+.ws.cmp td.wshw{font-size:16.5px}
+.cdata{font-size:19px;margin:6px 0}.cdata td,.cdata th{padding:3px 10px;text-align:center}
+.cside{padding:8px 12px}.cside .ws{font-size:18.5px}
+.cside2{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px;align-items:center}
+.ctlw{padding:4px 8px}
+.cltr .nums{direction:ltr}
+#c-chars .bub{font-size:22px;padding:12px 16px}
+#c-chars .wart{width:120px;height:120px}
+#c-chars .who b{font-size:22px}
+#c-chars .chars{margin-top:30px}
+.ctool .tq,.ctool .te{min-height:0}
+.ctool .te .eqg{font-size:19.5px;line-height:1.15}
+.cside2 .eqg{font-size:20px}
+#c-q15e .eqg{font-size:20px}
+#c-cls .cls4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+#c-cls .clr{align-content:start;padding:8px 14px;min-height:96px}
+#c-cls .clt{font-size:20px}

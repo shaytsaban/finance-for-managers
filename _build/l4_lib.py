@@ -172,7 +172,7 @@ def EQG(rows, k0=1, notes=None, where='', each=True, fx_first=True):
 # ---------------------------------------------------------------- tiles, marks
 def TILE(c, sym, val, heb, k=0, big=False):
     s = f'<span class="ts">{M4(sym)}</span>' if sym else ''
-    num = re.fullmatch(r'[−\-]?[\d.,]+%?', str(val).strip())
+    num = not re.search(r'[\u0590-\u05ff]', str(val))     # no Hebrew: render as math, left to right
     v = (f'<span class="tv">{M(val) if num else TX(val)}</span>') if val != '' else ''
     return STK(k, s + v + f'<span class="th">{TX(heb)}</span>', cls=f'tile d{c}' + (' big' if big else ''))
 
@@ -323,6 +323,9 @@ def W(sid, tag, title, stem, data, parts, tl=None, side=None, kick='מסבירי
         sol, k = _steps_html(steps, k, f'{sid} {lab}')
         left = f'<div class="wlab">{TX(lab)}</div>' + hint + sol
         sx = sid + ('' if first else 'bcdefghij'[pi - (0 if wide else 1)])
+        if MODE == 'pdf' and (pi > 0 or wide):      # the summary prints the question once, then the parts one after another
+            S(sx, f'{tag}: {title} ({lab})', f'{tag}: {title}', f'<div class="w4p">{left}</div>', kind='cont')
+            continue
         S(sx, f'{tag}: {title}' + ('' if first else f' ({lab})'), f'{tag}: {title}',
           f'<div class="w4{" wide" if wide else ""}"><div class="wq">{right}</div><div class="wsol">{left}</div></div>', kick=f'חלק {CUR[0]} · {kick}', cls='w4s')
 
