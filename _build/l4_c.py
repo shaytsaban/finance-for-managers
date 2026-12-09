@@ -284,7 +284,7 @@ W('c-q7', 'שאלה', 'קו ללחם ללא גלוטן',
    (4, '', '50,000', 'תקבולים, שנים 5 ו-6'), (5, '', '8,000', 'אובדן בלחם רגיל'), (6, 'P_{6}', '30,000', 'מכירה בסוף'), (7, 'r', '10%', 'מחיר ההון')],
   [('סעיף א: התזרים בכל שנה', _c7a.s), ('סעיף ב: הענ״נ', _c7b.s)], wide=True)
 
-# ---------------------------------------------------------------- the smallest yearly income that makes a project worthwhile (parallel to course 10230, question 4.2)
+# ---------------------------------------------------------------- the smallest yearly income that makes a project worthwhile (break-even income)
 _pvE = lambda r, t: (1 - (1 + r) ** -t) / r
 _fE = lambda x: f'{x:,.2f}'
 _IE = round(80000 / 1.08, 2)
