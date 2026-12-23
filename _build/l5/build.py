@@ -23,7 +23,7 @@ if not PARTIAL:
 HNAME = {7: 'יחידה 7', 8: 'יחידה 8', 9: 'יחידה 9', 0: 'שאלות מסכמות'}
 HSUB = {7: 'תוחלת, סיכון ובחירה בין חלופות', 8: 'תיקים, מתאם, מכירה בחסר וה-CML', 9: 'ביטא, ה-SML ותמחור', 0: 'שלוש שאלות גדולות מכל היחידות'}
 # after every part: the practice at home that belongs to it
-PRAC = {'a-stop': 'a-q1 a-loss', 'b-stop': 'b-pairs b-dom2 b-q3', 'c-stop': 'c-q4 x-rho x-joint', 'd-stop': 'x-joint2 d-min2 x-same d-neg d-rev d-q7 d-short2 x-shares', 'e-stop': 'e-two x-lev e-q10', 'f-stop': 'f-q6 f-q9 f-q5 x-mirror f-rf2 f-hist x-funds', 'g-stop': 'g-four x-add x-perp h-1a h-2a h-3a'}
+PRAC = {'a-stop': 'a-q1 x-reinv a-loss', 'b-stop': 'b-pairs b-dom2 b-q3', 'c-stop': 'c-q4 x-rho x-joint x-tree', 'd-stop': 'x-joint2 d-min2 x-same d-neg d-rev d-q7 d-short2 x-shares', 'e-stop': 'e-two x-lev e-q10', 'f-stop': 'f-q6 f-q9 f-q5 x-mirror f-rf2 f-hist x-n x-funds', 'g-stop': 'g-four x-add x-perp h-1a h-2a h-3a'}
 
 
 if not PARTIAL: print('home questions in no list:', [x for x in LEFT if x.split()[1] not in ' '.join(PRAC.values()).split()])

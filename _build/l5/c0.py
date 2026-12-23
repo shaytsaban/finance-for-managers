@@ -8,7 +8,7 @@ def raw(sid, html, title):
 
 
 raw('s-title', '<section class="slide dark s1 on" id="s-title" data-title="פתיחה"><div style="position:absolute;left:44px;top:120px;width:560px">' + growing(5, 560, 440).svg().replace('class="map"', 'class="map" style="background:none;border:0"')
-    + '</div><div style="position:absolute;right:64px;top:96px;width:590px"><div class="kick" style="color:#ffb199;font-size:19px"><span>' + TX('מימון למנהלות ומנהלים · קורס 13005 · מפגש 5 · טיוטה') + '</span></div>'
+    + '</div><div style="position:absolute;right:64px;top:96px;width:590px"><div class="kick" style="color:#ffb199;font-size:19px"><span>' + TX('מימון למנהלות ומנהלים · קורס 13005 · מפגש 5') + '</span></div>'
     + '<h1 style="font-size:66px;font-weight:900;line-height:1.05;margin-top:14px">סיכון ותשואה<br><span style="color:#7fe3d6;font-size:44px">מאי ודאות ועד מודל ה-<span class="m" dir="ltr">CAPM</span></span></h1>'
     + '<p style="font-size:24px;line-height:1.5;color:#c8d4f2;margin-top:22px">' + TX('יחידות 7 עד 9. שתי מניות, פיקדון אחד ותיק שוק, ומפה אחת שגדלה מחלק לחלק.') + '</p>'
     + '<p style="font-size:20px;line-height:1.5;color:#ffd37a;margin-top:18px;font-weight:700">' + TX('לחיצה אחת היא צעד אחד. כל מונח מסומן נפתח בלחיצה.') + '</p></div>'

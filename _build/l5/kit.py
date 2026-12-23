@@ -280,6 +280,20 @@ class Slide:
         s.put(f'<div class="mc" data-a="{ans}">{o}</div>'); s.ans = ans; s.op = items
         return s
 
+    def mcq(s, items, ans, why):
+        """Full-width rows: the reason is written beside the option it judges, so nothing is read twice."""
+        s.ans, s.op, ns, h = ans, items, [], ''
+        for i, t in enumerate(items):
+            n = s.tick(); ok = i == ans; ns.append(n)
+            h += (f'<div class="mr"><button class="o{" correct" if MODE == "pdf" and ok else ""}" data-i="{i}"><b>{"אבגדה"[i]}.</b><span>{TX(t)}</span><em></em></button>'
+                  f'<div class="cc st" data-n="{n}" data-o="{i}" data-v="{int(ok)}"><span>{TX(why[i])}</span><b class="vd {"ok" if ok else "no"}">{"✓ נכון" if ok else "✗ לא נכון"}</b></div></div>')
+        s.put(f'<div class="mc mw" data-a="{ans}">{h}<i class="land st" data-n="{s.tick()}"></i></div>')
+        return ns
+
+    def pair(s, *fns):
+        """Several one-line results on one row."""
+        s.put('<div class="pair">'); [f() for f in fns]; s.put('</div>'); return s
+
     def claim(s, i, words, check, ok):
         n = s.tick(); m = s.tick()
         s.put(f'<div class="cm st" data-n="{n}"><b class="cl">{"אבגדה"[i]}</b><div class="ct"><div class="cw"><i>הטענה:</i> {TX(words)}</div><div class="cc st" data-n="{m}" data-o="{i}" data-v="{int(ok)}">{TX(check)} <b class="vd {"ok" if ok else "no"}">{"✓ נכון" if ok else "✗ לא נכון"}</b></div></div></div>')

@@ -107,7 +107,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t&
  const x=e.target.closest('[data-fx]');if(x){e.stopPropagation();openForm(x.dataset.fx.split(' '));return;}
  const g=e.target.closest('[data-go]');if(g){const from=cur,n=shown(slides[cur]).length,skip=g.closest('#menu')||g.id==='bToc'||/^(s-|p-)/.test(slides[cur].id);go(g.dataset.go);if(skip)setBack(null);else if(cur!==from)setBack({i:from,n});return;}
  if(fp.classList.contains('open')&&!e.target.closest('#fpan,#bar')){fp.classList.remove('open');return;}if(!e.target.closest('#drawer'))dr.classList.remove('open');
- if(e.target.closest('#stage')&&!e.target.closest('button,a,input,select,label,.mc,.lab,.term,.rw')&&!document.getSelection().toString())next();});
+ if(e.target.closest('#stage')&&!e.target.closest('button,a,input,select,label,.mc:not(.mw),.lab,.term,.rw')&&!document.getSelection().toString())next();});
 slides.forEach((s,i)=>{if(s.classList.contains('dark'))return;const f=document.createElement('div');f.className='ft';f.innerHTML='<span>'+COURSE+' · שיעור '+LESSONN+'</span><span><b>ד״ר שי צבאן</b> · <span class="n">'+(i+1)+'</span></span>';s.appendChild(f);});
 
 /* ===== labs ===== */

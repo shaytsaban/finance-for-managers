@@ -5,6 +5,7 @@ FLOWS = {
         ('a1', 'טבלת מצבים והסתברויות', "data == 'states'", ['ev', 'var', 'sd'], 'שני מספרים מתארים את הנכס. דרך קצרה לשונות: $Σ p × x^{2} - E^{2}$'),
         ('a2', 'תשואות של שנים קודמות, בלי הסתברויות', "data == 'past'", ['hist', 'ev', 'var'], 'כל שנה מקבלת אותו משקל, וממשיכים כרגיל.'),
         ('a3', 'מחיר היום, ותקבולים אפשריים בשקלים', "data == 'payoffs'", ['miss', 'ev', 'var'], 'משלימים מצב חסר, מחשבים תשואה לכל מצב, ואז תוחלת וסיכון.'),
+        ('a5', 'מחירים ודיבידנד, בלי הסתברויות', "data == 'prices'", ['ret', 'reinv'], 'הדיבידנד הושקע מחדש? סופרים גם את המניות שנוספו.'),
         ('a4', 'שווי של חברה, ויש לה חוב', "data == 'debt'", ['own', 'ev'], 'מחשבים תקבול לבעלים בכל מצב, ואז תוחלת.')]),
     'b': dict(slide='b-fb', q='האם הטווחים של שתי החלופות חופפים?', asm='בוחרים חלופה אחת. יש יותר משתיים? משווים זוג אחרי זוג, ומוחקים את הנחותות. בשאלות על תיקים, אם לא נאמר אחרת, המשקיע שונא סיכון.', kids=[
         ('b1', 'לא. התוצאה הגרועה של האחת טובה מהטובה של האחרת', "overlap == 'no'", ['dom'], 'סיימנו. סוג המשקיע אינו משנה.'),
@@ -21,7 +22,8 @@ FLOWS = {
             ('c23', 'מתאם מינוס 1', "rho == -1", 'rm1', ''),
             ('c24', 'מתאם אחר, או שונות משותפת', "rho == 'other'", 'vp', 'נתון מתאם? קודם $Cov = ρ × σ_{A} × σ_{B}$'),
             ('c25', 'לא נתון, אבל יש טבלת מצבים', "rho == 'table'", 'cov', 'מחשבים קודם את $Cov$, וחוזרים שורה אחת למעלה.')]),
-        ('c3', 'שלושה', "risky == 3", ['vp3'], 'שלוש שונויות, ושלושה זוגות שכל אחד נספר פעמיים.')]),
+        ('c3', 'שלושה', "risky == 3", ['vp3'], 'שלוש שונויות, ושלושה זוגות שכל אחד נספר פעמיים.'),
+        ('c4', 'הרבה מניות דומות, במשקל שווה', "risky == 'n'", ['vn'], 'החלק הפרטי נעלם, והמשותף נשאר.')]),
     'd': dict(slide='d-flow', q='שני נכסים מסוכנים. מה מחפשים?', asm='יש רק שני נכסים מסוכנים, ואין פיקדון. יש פיקדון ותיק שוק? עוברים לתרשים של ה-CML. נתון מתאם? קודם $Cov = ρ × σ_{A} × σ_{B}$', kids=[
         ('d1', 'התיק עם הסיכון המינימלי', "find == 'min'", 'מה המתאם?', [
             ('d11', 'מינוס 1', "rho == -1", 'minz', 'הסיכון יורד ל-0.'),
@@ -64,17 +66,18 @@ FLOWS = {
 # branch may fit, and the formula at the end must be one that the worked solution really uses.
 WALK = {
     'a-q1': [('a', dict(data='states'))], 'a-barak': [('a', dict(data='states'))], 'a-q2': [('a', dict(data='past'))], 'a-miss': [('a', dict(data='payoffs'))], 'a-q1b': [('a', dict(data='states'))], 'a-loss': [('a', dict(data='states'))],
-    'x-lim': [('a', dict(data='debt'))], 'b-q1': [('b', dict(overlap='yes', who='averse'))], 'b-dom': [('b', dict(overlap='no'))], 'b-state': [('b', dict(overlap='state'))], 'b-dom2': [('b', dict(overlap='yes', who='neutral')), ('b', dict(overlap='yes', who='averse'))], 'b-pairs': [('b', dict(overlap='yes', who='averse'))], 'b-q3': [('b', dict(overlap='yes', who=w)) for w in ('averse', 'neutral', 'seeker')], 'b-crit': [('b', dict(overlap='yes', who=w)) for w in ('neutral', 'averse')],
+    'x-lim': [('a', dict(data='debt'))], 'b-q1': [('b', dict(overlap='yes', who='averse'))], 'b-dom': [('b', dict(overlap='no'))], 'b-rng': [('b', dict(overlap='no'))], 'b-state': [('b', dict(overlap='state'))], 'b-state2': [('b', dict(overlap='state'))], 'b-dom2': [('b', dict(overlap='yes', who='neutral')), ('b', dict(overlap='yes', who='averse'))], 'b-pairs': [('b', dict(overlap='yes', who='averse'))], 'b-q3': [('b', dict(overlap='yes', who=w)) for w in ('averse', 'neutral', 'seeker')], 'b-crit': [('b', dict(overlap='yes', who=w)) for w in ('neutral', 'averse')],
+    'x-reinv': [('a', dict(data='prices'))], 'a-ret': [('a', dict(data='prices'))], 'x-tree': [('c', dict(risky=2, rho='table'))], 'x-tree2': [('c', dict(risky=2, rho='table'))], 'x-n': [('c', dict(risky='n'))],
     'c-short': [('c', dict(risky=2, rho=r)) for r in (1, 0, -1)], 'e-chk': [('e', dict(given='check'))],
     'c-sig': [('c', dict(risky=2, rho='other'))], 'c-sig2': [('c', dict(risky=2, rho='other'))], 'c-cov': [('c', dict(risky=2, rho='table'))], 'c-cov2': [('c', dict(risky=2, rho='table'))], 'c-rf': [('c', dict(risky=1))], 'c-q8': [('c', dict(risky=2, rho='other'))], 'c-three': [('c', dict(risky=3))], 'c-q4': [('c', dict(risky=1))],
-    'd-eff': [('c', dict(risky=2, rho=0))], 'd-min': [('d', dict(find='min', rho=0))], 'd-min2': [('d', dict(find='min', rho=.25))], 'd-neg': [('d', dict(find='min', rho=-1)), ('c', dict(risky=2, rho=-1))], 'd-cond': [('d', dict(find='limit'))], 'd-rev': [('d', dict(find='missing', have='minmix'))], 'd-q7': [('d', dict(find='min', rho=-.4))],
-    'd-short1': [('c', dict(risky=2, rho=0))], 'd-short2': [('d', dict(find='goal')), ('c', dict(risky=2, rho=0))], 'x-joint': [('c', dict(risky=2, rho='table'))], 'x-joint2': [('d', dict(find='min', rho=-1))], 'x-rho': [('d', dict(find='missing', have='risk'))], 'x-same': [('d', dict(find='min', rho='?'))], 'x-shares': [('c', dict(risky=2, rho='other'))],
-    'e-wow': [('e', dict(given='return'))], 'e-cml': [('e', dict(given='risk'))], 'e-lever': [('e', dict(given='money'))], 'e-two': [('e', dict(given='risk'))], 'e-q10': [('e', dict(given='nomarket', have='two'))], 'x-lev': [('e', dict(given='money'))], 'x-funds': [('e', dict(given='nomarket', have='one')), ('f', dict(ask='beta', have='eff'))],
+    'd-eff': [('c', dict(risky=2, rho=0))], 'd-min': [('d', dict(find='min', rho=0))], 'd-min2': [('d', dict(find='min', rho=.25))], 'd-min2b': [('c', dict(risky=2, rho='other'))], 'd-neg2': [('c', dict(risky=2, rho=-1))], 'd-neg': [('d', dict(find='min', rho=-1)), ('c', dict(risky=2, rho=-1))], 'd-cond': [('d', dict(find='limit'))], 'd-rev': [('d', dict(find='missing', have='minmix'))], 'd-q7': [('d', dict(find='min', rho=-.4))],
+    'd-edge': [('d', dict(find='min', rho=.8))], 'd-short1b': [('c', dict(risky=2, rho=0))], 'd-short2b': [('c', dict(risky=2, rho=0))], 'd-short1': [('c', dict(risky=2, rho=0))], 'd-short2': [('d', dict(find='goal')), ('c', dict(risky=2, rho=0))], 'x-joint': [('c', dict(risky=2, rho='table'))], 'x-joint2': [('d', dict(find='min', rho=-1))], 'x-rho': [('d', dict(find='missing', have='risk'))], 'x-same': [('d', dict(find='min', rho='?'))], 'x-shares': [('c', dict(risky=2, rho='other'))],
+    'e-wow': [('e', dict(given='return'))], 'e-cml': [('e', dict(given='risk'))], 'e-lever': [('e', dict(given='money'))], 'e-lever2': [('e', dict(given='money'))], 'e-two': [('e', dict(given='risk'))], 'e-two2': [('e', dict(given='risk'))], 'e-q10': [('e', dict(given='nomarket', have='two'))], 'x-lev': [('e', dict(given='money'))], 'x-funds': [('e', dict(given='nomarket', have='one')), ('f', dict(ask='beta', have='eff'))],
     'f-calc': [('f', dict(ask='beta', have='cov'))], 'f-port': [('f', dict(ask='beta', have='mix'))], 'f-sml': [('f', dict(ask='required', market='yes'))], 'f-sml2': [('f', dict(ask='required', market='yes'))], 'f-q6': [('f', dict(ask='required', market='yes'))], 'f-q9': [('f', dict(ask='required', market='yes'))], 'f-q5': [('f', dict(ask='required', market='yes'))],
     'f-rf2': [('f', dict(ask='required', market='no'))], 'f-hist': [('f', dict(ask='beta', have='past'))], 'f-dec': [('f', dict(ask='split'))],
-    'g-alpha': [('g', dict(ask='price'))], 'g-fair': [('g', dict(ask='fair', pay='once'))], 'g-below': [('g', dict(ask='price')), ('g', dict(ask='gain'))], 'g-four': [('g', dict(ask='price'))], 'x-mirror': [('f', dict(ask='split')), ('f', dict(ask='required', market='yes'))], 'x-add': [('f', dict(ask='beta', have='rho')), ('g', dict(ask='price'))],
-    'h-1a': [('f', dict(ask='required', market='makam'))], 'h-1b': [('f', dict(ask='beta', have='cov')), ('f', dict(ask='required', market='yes'))], 'h-1c': [('f', dict(ask='beta', have='mix'))], 'h-1c2': [('c', dict(risky=3))], 'h-1d': [('d', dict(find='min', rho=.25)), ('g', dict(ask='efficient'))], 'h-2a': [('g', dict(ask='efficient')), ('g', dict(ask='price'))], 'h-2b': [('g', dict(ask='gain'))],
-    'h-3a': [('f', dict(ask='beta', have='rho')), ('f', dict(ask='required', market='yes'))], 'h-3b': [('e', dict(given='money'))], 'x-perp': [('f', dict(ask='required', market='yes')), ('g', dict(ask='fair', pay='perp'))],
+    'g-alpha': [('g', dict(ask='price'))], 'g-fair': [('g', dict(ask='fair', pay='once'))], 'g-below': [('g', dict(ask='price')), ('g', dict(ask='gain'))], 'g-below2': [('g', dict(ask='gain'))], 'g-four': [('g', dict(ask='price'))], 'x-mirror': [('f', dict(ask='split')), ('f', dict(ask='required', market='yes'))], 'x-add': [('f', dict(ask='beta', have='rho')), ('g', dict(ask='price'))],
+    'h-1a': [('f', dict(ask='required', market='makam'))], 'h-1b': [('f', dict(ask='beta', have='cov')), ('f', dict(ask='required', market='yes'))], 'h-1c': [('f', dict(ask='beta', have='mix'))], 'h-1c2': [('c', dict(risky=3))], 'h-1d': [('d', dict(find='min', rho=.25))], 'h-1e': [('g', dict(ask='efficient'))], 'h-2a': [('g', dict(ask='efficient')), ('g', dict(ask='price'))], 'h-2b': [('g', dict(ask='gain'))],
+    'h-3a2': [('f', dict(ask='beta', have='rho')), ('f', dict(ask='required', market='yes'))], 'h-3a': [('f', dict(ask='beta', have='rho')), ('f', dict(ask='required', market='yes'))], 'h-3b': [('e', dict(given='money'))], 'x-perp': [('f', dict(ask='required', market='yes')), ('g', dict(ask='fair', pay='perp'))],
 }
 
 
@@ -95,7 +98,7 @@ def walk(fid, facts):
 
 def test_flows():
     """Every numbered question goes through a chart, every leaf is reached by a question, and the ending formula is one the solution uses."""
-    miss = [q for q in QREG if q not in WALK and q not in ('a-ret', 'c-w', 'd-short', 'f-split')]  # one-line definitions, no choice to make
+    miss = [q for q in QREG if q not in WALK and q not in ('c-w', 'd-short', 'f-split')]  # one-line definitions, no choice to make
     assert not miss, 'questions without a chart: ' + str(miss)
     seen, n = set(), 0
     for sid, ws in WALK.items():
