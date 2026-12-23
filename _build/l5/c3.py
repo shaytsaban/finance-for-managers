@@ -36,33 +36,59 @@ s.ln('סטיית התקן של התיק', 'σ_{P} = \\r{156.25}', '!= 12.5%')
 s.band('key', 'בשני העולמות האמצעיים מניה אחת מתקנת את השנייה. לכן התיק נשאר קרוב ל-12%.')
 s.defn('divers', 'פיזור', 'Diversification', 'חלוקת הכסף בין כמה נכסים, כך שירידה באחד מתקזזת עם עלייה באחר.', 'חצי באגם וחצי בברק: סיכון 12.5%, במקום 15% באגם לבדה או 20% בברק לבדה.')
 
-s = Slide('c-cov', 'שונות משותפת: האם שתיהן זזות יחד?', 'המדד הראשון לקשר · מהשקף הזה: יש קשר בין המניות', '1.35fr 1fr')
+JT = [(.4, 15, 20, 'שתיהן בשנה טובה'), (.1, 15, -20, 'אגם טובה, ברק חלשה'), (.1, -15, 20, 'אגם חלשה, ברק טובה'), (.4, -15, -20, 'שתיהן בשנה חלשה')]
+def years(J, ks, na, nb, ca='A', cb='B', unit=3.5, W=1180, H=262, cw=278):
+    """One picture per kind of year. The dashed line is the expected value; a bar goes up when the stock did better than expected, down when worse.
+    ks[i] = (first bar, second bar, verdict): the click of each. Right to left, as the page is read."""
+    mid, o = 122, ''
+    for i, (p, a, b, w) in enumerate(J):
+        x0 = W - (i + 1) * cw - i * (W - 4 * cw) / 3; k1, k2, k3 = ks[i]; ok = a * b > 0; c = INK['G'] if ok else INK['N']
+        o += ST(k1, f'<rect x="{x0 + 2:.0f}" y="2" width="{cw - 4}" height="{H - 4}" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' + _t(x0 + cw / 2, 30, w, 20, '#16213a', w=800) + f'<path d="M{x0 + 16:.0f} {mid}H{x0 + cw - 16:.0f}" stroke="#334155" stroke-width="3" stroke-dasharray="7 6"/>' + (_t(x0 + 50, mid + (24 if a > 0 else -12), 'התוחלת', 16, '#475569', w=700)), 'g')
+        for v, k, x, nm, col in ((a, k1 if k1 == k2 else round(k1 + .1, 1), x0 + cw - 62, na, ca), (b, k2 if k1 != k2 else k1, x0 + cw - 142, nb, cb)):
+            hh = abs(v) * unit; y = mid - hh if v > 0 else mid
+            o += ST(k, f'<rect x="{x - 26:.0f}" y="{y:.0f}" width="52" height="{hh:.0f}" rx="6" fill="{INK[col]}"/>' + _t(x, y + hh / 2 + 7, ('+' if v > 0 else '') + F(v), 20, '#fff', w=900) + _t(x, mid + 22 if v > 0 else mid - 10, nm, 17, INK[col], w=900), 'g')
+        o += ST(k3, f'<rect x="{x0 + 20:.0f}" y="{H - 50}" width="{cw - 40}" height="38" rx="11" fill="{c}"/>' + _t(x0 + cw / 2, H - 24, ('זזות יחד' if ok else 'זזות הפוך'), 22, '#fff', w=900) + _t(x0 + 50, 64, f'p = {F(p)}', 20, '#16213a', w=900), 'g')
+    return f'<svg class="fig" viewBox="0 0 {W} {H}">{o}</svg>'
+
+
+def netbars(tg, op, kt, ko, kn, W=560):
+    """What the table adds up to: the years together, the years against, and what is left of them. tg/op = the contributions, kt/ko = the click of each."""
+    s_, d_ = sum(tg), -sum(op); px = 500 / max(s_, d_); xe = 530; o = ''
+    def row(y, t, vs, ks, c):
+        x, r = xe, ''
+        for n, (v, k) in enumerate(zip(vs, ks)):
+            ww = v * px; r += ST(k, (_t(xe, y - 10, t, 19, c, 'end', 800) if n == 0 else '') + f'<rect x="{x - ww:.0f}" y="{y}" width="{ww - 2:.0f}" height="40" rx="5" fill="{c}"/>' + _t(x - ww / 2, y + 27, F(v), 20, '#fff', w=900), 'g'); x -= ww
+        return r
+    o = row(34, 'השנים שבהן הן זזות יחד, בפלוס', tg, kt, INK['G']) + row(116, 'השנים שבהן הן זזות הפוך, במינוס', [-v for v in op], ko, INK['N'])
+    c = INK['R']; ww = abs(s_ - d_) * px
+    o += ST(kn, _t(xe, 188, 'מה שנשאר', 19, c, 'end', 800) + _t(xe - ww, 188, f'{F(s_)} - {F(d_)} = {F(s_ - d_)}'.replace('-', '−'), 19, c, 'start', 800) + f'<rect x="{xe - ww:.0f}" y="198" width="{ww:.0f}" height="40" rx="5" fill="{c}"/>' + _t(xe - ww / 2, 225, f'Cov = {F(s_ - d_)}', 20, '#fff', w=900), 'g')
+    return f'<svg class="fig" viewBox="0 0 {W} 250">{o}</svg>'
+
+
+s = Slide('c-tog', 'ארבעה סוגי שנים: יחד או הפוך?', 'מהשקף הזה: יש קשר בין המניות', '1fr')
+s.q('🔗', 'כשיש קשר בין המניות', 'עד עכשיו לא היה קשר בין שתי המניות. מעכשיו הן נוטות להצליח יחד. כל מניה לבדה נשארה כפי שהייתה, ורק הקשר השתנה. מניית אגם, שהתוחלת שלה 8%, נותנת 23% בשנה טובה ומינוס 7% בשנה חלשה. מניית ברק, שהתוחלת שלה 16%, נותנת 36% בשנה טובה ומינוס 4% בשנה חלשה.', 'באילו שנים שתי המניות זזות לאותו כיוון, ביחס לתוחלת?', num=False)
+s.pn('כל עמודה מראה כמה המניה רחוקה מהתוחלת שלה. למעלה: יותר מהתוחלת, למשל $23 - 8 = 15$ באגם. למטה: פחות.')
+a1, b1, v1 = s.tick(), s.tick(), s.tick(); r3 = [s.tick() for _ in range(3)]
+s.now(years(JT, [(a1, b1, v1)] + [(k, round(k + .2, 1), round(k + .3, 1)) for k in r3], 'אגם', 'ברק'))
+s.band('say', 'בסיכוי של $0.4 + 0.4 = 0.8$ הן זזות יחד, ורק בסיכוי של $0.1 + 0.1 = 0.2$ הן זזות הפוך. בשקף הבא נמדוד את זה במספר אחד.')
+
+s = Slide('c-cov', 'שונות משותפת: האם שתיהן זזות יחד?', 'המדד הראשון לקשר: מכפילים את המרחקים', '1.45fr 1fr')
 s.k = 'top'
-s.q('🔗', 'כשיש קשר בין המניות', 'עד עכשיו לא היה קשר בין מניית אגם למניית ברק. מעכשיו הן נוטות להצליח יחד: ההסתברות ששתיהן יצליחו באותה שנה היא 0.4, וכך גם ההסתברות ששתיהן ייכשלו. לכל אחד משני המצבים המעורבים הסתברות של 0.1. תוחלת התשואה נשארה 8% במניית אגם ו-16% במניית ברק.', 'איך מודדים במספר אחד עד כמה שתי המניות זזות יחד?')
+s.q('🔗', 'כמה חזק הקשר בין אגם לברק?', 'ההסתברות ששתי המניות יצליחו באותה שנה היא 0.4, וכך גם ההסתברות ששתיהן ייכשלו. לכל אחד משני המצבים המעורבים הסתברות של 0.1. תוחלת התשואה היא 8% במניית אגם ו-16% במניית ברק.', 'מהי השונות המשותפת של שתי המניות?')
 s.k = 0
-J = [(.4, 23, 36, 'יחד למעלה'), (.1, 23, -4, 'הפוך'), (.1, -7, 36, 'הפוך'), (.4, -7, -4, 'יחד למטה')]
-a1, b1, c1, d1 = (s.tick() for _ in range(4)); pl = s.tick(); t = [d1] + [s.tick() for _ in range(3)]; tt = s.tick()
-def covrow(i, p, a, b, w):
+J = [(.4, 23, 36), (.1, 23, -4), (.1, -7, 36), (.4, -7, -4)]
+a1, b1, c1 = (s.tick() for _ in range(3)); t = [c1] + [s.tick() for _ in range(3)]; tt = s.tick()
+def covrow(i, p, a, b):
     na, nb, nc = (a1, b1, c1) if i == 0 else (t[i],) * 3
-    return [f'${F(p)}$', f'$\\A{{{F(a)}%}}$', f'$\\B{{{F(b)}%}}$', (f'${F(a)} - 8 = \\A{{{F(a - 8)}}}$', na), (f'${F(b)} - 16 = \\B{{{F(b - 16)}}}$', nb), (f'${F(p)} × {_par(a - 8)} × {_par(b - 16)} = {F(p * (a - 8) * (b - 16))}$', nc, 'g' if (a - 8) * (b - 16) > 0 else 'r')]
-s.tab(['$p$', 'אגם', 'ברק', 'המרחק של אגם<br>$r_{A} - E_{A}$', 'המרחק של ברק<br>$r_{B} - E_{B}$', 'הסתברות כפול שני המרחקים<br>$p × (r_{A} - E_{A}) × (r_{B} - E_{B})$'], [covrow(i, *j) for i, j in enumerate(J)],
-    foot=['$1$', '', '', '', '', ('$Cov = 120 - 30 - 30 + 120 = 180$', tt, 'hit')])
+    ok = (a - 8) * (b - 16) > 0
+    return [(('יחד' if ok else 'הפוך'), nc, 'g' if ok else 'r'), f'${F(p)}$', (f'${F(a)} - 8 = \\A{{{F(a - 8)}}}$', na), (f'${F(b)} - 16 = \\B{{{F(b - 16)}}}$', nb), (f'${F(p)} × {_par(a - 8)} × {_par(b - 16)} = {F(p * (a - 8) * (b - 16))}$', nc, 'g' if ok else 'r')]
+s.tab(['הכיוון', '$p$', 'המרחק של אגם<br>$r_{A} - E_{A}$', 'המרחק של ברק<br>$r_{B} - E_{B}$', 'הסתברות כפול שני המרחקים'], [covrow(i, *j) for i, j in enumerate(J)],
+    foot=[('סכום', 0, 'rh'), '$1$', '', '', ('$120 - 30 - 30 + 120 = 180$', tt, 'hit')])
 chk(['120-30-30+120', '180'], .001, 'c-cov')
-s.put(ST(pl, TX('שתיהן מעל התוחלת: פלוס כפול פלוס הוא פלוס. גם מינוס כפול מינוס הוא פלוס. לכן ״זזות יחד״ נותן מספר חיובי.'), cls='pp'))
+s.p('למה מכפילים? פלוס כפול פלוס הוא פלוס, וגם מינוס כפול מינוס. לכן ״יחד״ נותן מספר חיובי, ו״הפוך״ נותן מספר שלילי.')
 s.k = 1
-def quadsign():
-    X = lambda v: 290 + v / 22 * 200
-    Y = lambda v: 118 - v / 26 * 100
-    ax = '<path fill="none" d="M50 118H530" stroke="#334155" stroke-width="2.4"/><path fill="none" d="M290 222V14" stroke="#334155" stroke-width="2.4"/>' + _t(290, 252, 'ימינה: אגם מעל התוחלת. למעלה: ברק מעל התוחלת', 17, '#475569')
-    o = f'<rect x="290" y="14" width="240" height="104" fill="{INK["G"]}" opacity=".13"/><rect x="50" y="118" width="240" height="104" fill="{INK["G"]}" opacity=".13"/><rect x="50" y="14" width="240" height="104" fill="{INK["N"]}" opacity=".1"/><rect x="290" y="118" width="240" height="104" fill="{INK["N"]}" opacity=".1"/>'
-    o += _t(516, 38, '+', 30, INK['G'], w=900) + _t(66, 212, '+', 30, INK['G'], w=900) + _t(66, 38, '-', 30, INK['N'], w=900) + _t(516, 212, '-', 30, INK['N'], w=900)
-    o = ST(round(c1 + .1, 1), ax, 'g') + ST(pl, o, 'g')
-    for i, (p, a, b, w) in enumerate(J): o += f'<g class="st" data-n="{t[i]}"><circle cx="{X(a - 8):.0f}" cy="{Y(b - 16):.0f}" r="{14 + 30 * p:.0f}" fill="{INK["R"]}" opacity=".85"/>' + _t(X(a - 8), Y(b - 16) + 7, F(p), 18, '#fff', w=900) + '</g>'
-    return f'<svg class="fig" viewBox="0 0 580 262">{o}</svg>'
-s.now(quadsign())
+s.now(netbars([120, 120], [-30, -30], [t[0], t[3]], [t[1], t[2]], tt))
 s.defn('cov', 'שונות משותפת', 'Covariance', 'ממוצע המכפלות של שני המרחקים. חיובית: זזות יחד. שלילית: זזות הפוך. אפס: אין קשר קווי.', 'מוכר גלידות ומוכר מטריות: כשאחד מרוויח השני מפסיד, והשונות המשותפת שלילית.', 'Cov')
-s.k = 0
-s.band('note', 'כל מניה לבדה לא השתנתה: הסיכוי לשנה טובה הוא עדיין $0.4 + 0.1 = 0.5$. לכן גם התוחלת והסיכון שלה נשארו. השתנה רק הקשר ביניהן.')
 
 def scale(pts, w=1160, h=150):
     X = lambda v: 60 + (v + 1) / 2 * (w - 120)

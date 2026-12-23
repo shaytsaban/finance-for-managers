@@ -29,8 +29,9 @@ table{width:100%;border-collapse:collapse;break-inside:avoid;font-size:10.8pt}th
 .rw{display:grid;grid-template-columns:1.2fr auto 1fr;gap:3mm;border-bottom:.25mm solid #e2dccd;padding:.7mm 0;break-inside:avoid}.rt1{font-weight:700}.cb{display:none}.cb.ok{display:inline;color:#0b6b52;font-weight:700}.ry{color:#334155}
 .sp{display:flex;gap:2mm;break-inside:avoid;margin-bottom:.8mm}.sp i{font-style:normal;font-weight:700;color:var(--pc)}.cards{display:grid;gap:2mm}.kd{border:.3mm solid #cfd6e4;border-radius:2mm;padding:1mm 2.4mm;break-inside:avoid}.kd h4{margin:0;font-size:11.4pt}.kd p{margin:.2mm 0;font-size:10.8pt}.ppl{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}.pr{border:.3mm solid #cfd6e4;border-radius:2mm;padding:1mm 2mm;text-align:center;break-inside:avoid}.pr h4,.pr p{margin:0}.fc{font-size:17pt}.gen{font-size:9.4pt;color:#64748b}.pk{font-weight:700}
 .flow{display:flex;gap:1.6mm;break-inside:avoid}.flow>div{flex:1;border:.3mm solid #cfd6e4;border-radius:2mm;padding:1mm 2mm;text-align:center}.flow>i{align-self:center;font-style:normal}.flow b{display:block}.mm>div{border:.3mm solid #cfd6e4;border-radius:2mm;padding:2mm 4mm;text-align:center;break-inside:avoid}.mm svg{display:none}.a,.b{font-weight:700}.go{font-weight:700}
-.ch{break-inside:avoid;margin-bottom:2.4mm}.ch h3{font-size:12pt;margin:0;padding:.4mm 2mm;background:#e9edf5;border-radius:1.2mm}.as{margin:.4mm 0;font-size:10pt;color:#475569}.ch td{vertical-align:middle}.ch td:first-child{width:52mm}.a2{width:44mm}.fm{text-align:center;background:#f8fafd}.fm small{display:block;font-size:9.6pt;color:#475569}.lp.res:has(.fr){display:inline-block;padding:.5mm 1.6mm}
+.fms .m{display:block}.fms.row .m{display:inline-block;margin:0 1.4mm}.ch{break-inside:avoid;margin-bottom:2.4mm}.ch h3{font-size:12pt;margin:0;padding:.4mm 2mm;background:#e9edf5;border-radius:1.2mm}.as{margin:.4mm 0;font-size:10pt;color:#475569}.ch td{vertical-align:middle}.ch td:first-child{width:52mm}.a2{width:44mm}.fm{text-align:center;background:#f8fafd}.fm small{display:block;font-size:9.6pt;color:#475569}.lp.res:has(.fr){display:inline-block;padding:.5mm 1.6mm}
 .tight{font-size:10.6pt;margin-bottom:2.4mm}.tight table{font-size:10.2pt}.tight td{padding:.35mm 1.4mm}.tight .co>*{margin-bottom:1mm}
+.stopm{background:#c2410c;color:#fff;font-weight:700;font-size:13pt;border-radius:2mm;padding:1.4mm 4mm;margin:2mm 0 4mm;text-align:center;break-inside:avoid}
 .gl p{margin:0 0 1.2mm;break-inside:avoid}.gl b{color:#0b5a50}'''
 
 
@@ -45,13 +46,16 @@ def printpdf(bodies, css, out, title, numbers=True):
         guard(page); p = os.path.join(d, f'{i}.html'); open(p, 'w', encoding='utf8').write(page); jobs += [p, p[:-4] + 'pdf']
     subprocess.run(['nice', 'node', os.path.join(H, 'print.mjs')] + jobs, check=True, timeout=300)
     doc = fitz.open()
-    for i in range(len(bodies)): doc.insert_pdf(fitz.open(os.path.join(d, f'{i}.pdf')))
+    ns = []
+    for i in range(len(bodies)):
+        one = fitz.open(os.path.join(d, f'{i}.pdf')); ns.append(len(one)); doc.insert_pdf(one)
     if numbers:
         for i, pg in enumerate(doc):
             pg.insert_font(fontname='dv', fontfile=os.path.join(d, 'david.ttf')); pg.insert_text((pg.rect.width / 2 - 5, pg.rect.height - 20), str(i + 1), fontname='dv', fontsize=10, color=(.36, .42, .53))
     doc.set_metadata({'title': title, 'author': 'ד״ר שי צבאן'})
     os.makedirs(OUT, exist_ok=True); o = os.path.abspath(os.path.join(OUT, out)); doc.save(o, garbage=4, deflate=True, deflate_fonts=True)
     shutil.rmtree(d, ignore_errors=True); print(out, 'pages', len(doc), 'bytes', os.path.getsize(o))
+    return ns
 
 
 def flat(s):
@@ -81,6 +85,7 @@ def summary():
         if s.id == 'f-flow2': continue  # the printed chart of this topic is one table
         fl = next((k for k, v in FLOWS.items() if v['slide'] == s.id), None)
         f = chart_txt(fl) if fl else flat(s)
+        if s.id == STOP['next']: b += f'<p class="stopm">{TX("עד כאן הגענו במפגש 5, 23.12.2026. מכאן ממשיכים במפגש הבא.")}</p>'
         if f: b += f'<section class="{"tight" if s.id in ("z-map1", "z-map2", "z-know") else ""}" style="--pc:{pc}"><h3>{TX(s.h)}<small>{TX(s.kick)}</small></h3>{f}</section>'
     b += '<h2 class="part">מילון המושגים</h2><div class="gl">' + ''.join(f'<p><b>{g["h"]}</b> ({g["en"]}). {TX(g["p"])} {TX(g["f"])} <b>דוגמה:</b> {TX(g["ex"])} <b>שימו לב:</b> {TX(g["tr"])}</p>' for g in G.values()) + '</div>'
     return printpdf([fill(x) for x in bs + [b]], PCSS, 'summary.pdf', 'סיכום שיעור 5')
@@ -116,3 +121,4 @@ def formulas():
 
 if len(sys.argv) < 3 or 'formulas' in sys.argv: formulas()
 if len(sys.argv) < 3 or 'summary' in sys.argv: summary()
+if len(sys.argv) < 3 or 'exercises' in sys.argv: exec(R('ex.py')); exercises()

@@ -9,8 +9,7 @@ FORM = {
     'hist': (1, 'נתוני עבר', 'p = \\f{1}{n}', 'כל תקופה נספרת פעם אחת, ואחר כך תוחלת ושונות כרגיל', 'חמש שנים: $p = \\f{1}{5} = 0.2$', 'a-q2'),
     'miss': (1, 'תשואה מתקבול', 'r = \\f{P_{1} - P_{0}}{P_{0}}', '$P_{1}$ הוא התקבול, $P_{0}$ המחיר ששולם. ההסתברויות לא מסתכמות ל-1? חסר מצב', '$\\f{500 - 400}{400} = 25%$', 'a-miss'),
     'mv': (1, 'תוחלת שונות', 'E(x) ≥ E(y) // σ(x) ≤ σ(y)', 'לשונא סיכון. x עדיפה כששני התנאים מתקיימים, ולפחות באחד מהם יש הבדל', 'תוחלת 10% וסיכון 12% עדיפים על תוחלת 10% וסיכון 15%', 'b-mv'),
-    'dom': (1, 'דומיננטיות', '~התוצאה הגרועה של א׳ טובה מהתוצאה הטובה של ב׳', 'כל סוגי המשקיעים בוחרים בא׳', 'רווח 900 עד 1,400 מול 200 עד 700', 'b-rng'),
-    'state': (1, 'עדיפות בכל מצב', '~בכל אחד מהמצבים א׳ נותנת יותר מב׳', 'גם כשהטווחים חופפים. רק כששתיהן תלויות באותו מצב', 'קיץ קריר: 12 מול 10. קיץ חם: 28 מול 20', 'b-state2'),
+    'dom': (1, 'דומיננטיות', '~התוצאה הגרועה ביותר של א׳ טובה מהתוצאה הטובה ביותר של ב׳', 'כל סוגי המשקיעים בוחרים בא׳. לא מתקיים? עוברים לתוחלת ולסטיית התקן', 'א׳: 900 או 1,400. ב׳: 200, 450 או 700. 900 גדול מ-700', 'b-rng'),
     'own': (1, 'אחריות מוגבלת', '~לבעלים: שווי החברה פחות החוב, ולא פחות מ-0', 'אם החברה שווה פחות מהחוב, המלווה סופג את ההפסד', 'שווי 15, חוב 8: הבעלים מקבלים 7', 'x-lim'),
 
     'joint': (2, 'הסתברות של שני מצבים יחד', '\\h{שניהם} = p(\\h{ראשון}) × p(\\h{שני, אם הראשון קרה})', 'בעץ כופלים לאורך הענפים. סכום הקצוות הוא 1', '$0.5 × 0.8 = 0.4$', 'x-tree'),
@@ -53,9 +52,9 @@ FG = {1: 'יחידה 7: תשואה, סיכון ובחירה', 2: 'יחידה 8: 
 
 # which formulas a slide uses: the button at the top of the slide opens exactly these
 FX = {k: v.split() for k, v in {
-    'a-ret': 'ret', 'a-exp': 'ev', 'a-var': 'var', 'a-sd': 'var sd', 'a-unit': 'var sd', 'a-barak': 'ev var sd', 'a-q1': 'ev var sd', 'a-q2': 'hist ev var sd', 'a-miss': 'miss ev', 'a-miss2': 'var sd',
-    'b-crit': 'mv', 'b-mv': 'mv', 'b-q1': 'mv', 'b-dom': 'ev var mv dom', 'b-rng': 'dom', 'b-state': 'state ev var mv', 'b-state2': 'state', 'x-lim': 'own ev',
-    'c-w': 'er', 'c-worlds': 'ev var sd', 'c-cov': 'cov', 'c-rho': 'corr', 'c-sig': 'vp', 'c-sig2': 'vp', 'c-rhos': 'vp corr', 'c-short': 'r1 r0 rm1', 'c-rf': 'rfp er', 'c-q8': 'vp corr', 'c-three': 'vp3',
+    'a-ret': 'ret', 'a-exp': 'ev', 'a-var': 'var', 'a-sd': 'var sd', 'a-pct': 'var sd', 'a-unit': 'var sd', 'a-barak': 'ev var sd', 'a-q1': 'ev var sd', 'a-q2': 'hist ev var sd', 'a-miss': 'miss ev', 'a-miss2': 'var sd',
+    'b-crit': 'mv', 'b-mv': 'mv', 'b-q1': 'mv', 'b-dom': 'ev var mv dom', 'b-rng': 'dom', 'b-state': 'dom', 'b-state2': 'ev var mv', 'b-drill': 'dom', 'x-lim': 'own ev',
+    'c-w': 'er', 'c-worlds': 'ev var sd', 'c-tog': 'cov', 'c-cov': 'cov', 'c-rho': 'corr', 'c-sig': 'vp', 'c-sig2': 'vp', 'c-rhos': 'vp corr', 'c-short': 'r1 r0 rm1', 'c-rf': 'rfp er', 'c-q8': 'vp corr', 'c-three': 'vp3',
     'd-table': 'er r0', 'd-eff': 'er r0', 'd-min': 'minw r0 er', 'd-cond': 'lim', 'd-quad': 'lim minw', 'd-short1': 'er r0', 'd-short1b': 'r0 vp', 'd-edge': 'minw lim',
     'e-line': 'cml', 'e-wow': 'wmr er rfm', 'e-cml': 'cml wm', 'e-lab': 'wm er', 'e-lever': 'lev er rfm', 'e-lever2': 'er rfm lev', 'e-chk': 'cml',
     'f-calc': 'beta1 beta2', 'f-port': 'bp', 'f-why': 'bp er', 'f-smllab': 'sml', 'f-sml': 'sml', 'f-sml2': 'sml', 'f-dbl': 'sml', 'f-dec': 'dec beta2',

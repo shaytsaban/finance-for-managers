@@ -35,6 +35,7 @@ def fill(t):
     at = {s.id: s for s in SLIDES}
     t = re.sub(r'<b data-hq="([\w-]+)"></b>', lambda m: f'בבית, שאלה <span class="n">{QREG[m.group(1)][0]}</span>' if m.group(1) in at and at[m.group(1)].part == HOME and m.group(1) in QREG else 'לשקף', t)
     t = re.sub(r'<b data-hc="(\d)"></b>', lambda m: f'<span class="n">{sum(1 for s in SLIDES if s.grp == int(m.group(1)) and s.id in QREG)}</span>', t)
+    t = re.sub(r'<b data-sn="([\w-]+)"></b>', lambda m: f'<span class="n">{[s.id for s in SLIDES].index(m.group(1)) + 1}</span>', t)
     return re.sub(r'<b data-sc="(\d)"></b>', lambda m: f'<span class="n">{sum(1 for s in SLIDES if s.part == int(m.group(1)) and s.kind == "slide")}</span>', t)
 
 
@@ -49,6 +50,16 @@ def prac(s):
     if s.id not in PRAC or PARTIAL: return ''
     for x in PRAC[s.id].split(): assert x in QREG, x
     return '<div class="prac"><b>עוד תרגול לחלק הזה, בבית:</b>' + ''.join(f'<button class="go" data-go="{x}">שאלה <span class="n">{QREG[x][0]}</span></button>' for x in PRAC[s.id].split()) + '</div>'
+
+
+# How far the class got. LAST is the last slide taught, NEXT is the slide the next meeting opens with. Shown on both slides, on the contents slide, in the summary and on the site card.
+STOP = dict(meet=5, date='23.12.2026', last='c-sig', next='c-sig2')
+
+
+def mark(s):
+    if s.id == STOP['last']: return f'<div class="mark end"><b>📍 {TX(f"עד כאן הגענו במפגש {STOP['meet']}")}</b><span>{TX(STOP["date"])}</span></div>'
+    if s.id == STOP['next']: return f'<div class="mark nx"><b>▶ {TX("מכאן ממשיכים במפגש הבא")}</b></div>'
+    return ''
 
 
 FIT = json.loads(R('fit.json')) if os.path.exists(os.path.join(H, 'fit.json')) else {}
@@ -85,7 +96,7 @@ def slide(s):
     L = len(re.sub(r'<[^>]+>|\$', '', s.h)); lg = ' class="xl"' if L > 62 else ' class="lg"' if L > 50 else ''
     kick = ('תרגול לבית · ' if p == HOME else '') + (s.kick or '')
     pn = '<div class="pn hm">🏠</div>' if p == HOME else f'<div class="pn"><span class="n">{p}</span></div>' if p else ''
-    return (f'<section class="slide {s.cls}" id="{s.id}" data-title="{_h.escape(re.sub("<[^>]+>|[$]", "", s.title))}" style="--pc:{pc};{kv}"><div class="hd">{pn}<div class="ht"><div class="kk">{TX(kick)}</div><h2{lg}>{TX(s.h)}</h2></div><div class="hr">{crumb(p, s.grp)}{tools(s)}</div></div>{s.body()}{prac(s)}</section>')
+    return (f'<section class="slide {s.cls}" id="{s.id}" data-title="{_h.escape(re.sub("<[^>]+>|[$]", "", s.title))}" style="--pc:{pc};{kv}"><div class="hd">{pn}<div class="ht"><div class="kk">{TX(kick)}</div><h2{lg}>{TX(s.h)}</h2></div><div class="hr">{crumb(p, s.grp)}{tools(s)}</div></div>{s.body()}{prac(s)}{mark(s)}</section>')
 
 
 def build_deck():
